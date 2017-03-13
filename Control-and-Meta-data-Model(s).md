@@ -18,15 +18,14 @@ This is a text file that is read and instantiated by the class spec_plot_params.
 
 1. StarIdentifier - Intention was to be the identifier for the object to be measured. As hacked, it provides the project **data path** under which the data files lie. Thus, it fills an analagous role to TType in the plotting config file.
 2. Target - This is the identifier for the actual measurement within the data file.  It was necessary to provide this level of direction first for double stars imaged simultaneously in an image, but is fully extensible to multiple (unrelated) stars in an observed field. Naming this field "Target" is a name space conflict with it's usage in the plotting configuration file.
-3. DateUT
-4. Optics
-5. Camera
-6. FileList
-7. Xcen
-8. Ycen
-9. R1
-10. R2
-11. R3
-
+3. DateUT - This is the observation date. Since many observations are confined to a single night, this is used for part of the **data path**. However, for data that span multiple nights, especially when deep exposures are used some alternative should be found.  That said, multiple plots for a single object, but different nights is also a use case.
+4. Optics - This is a string pointer into optical properties of the system, but is not yet (as of 3/13/2017) implemented. The minimum to be included is the aperture area and a measure of focal length.
+5. Camera - This is a string pointer into camera properties. It is currently unused.
+6. FileList - This is the name of the local file containing the list of FITS image files to be measured.
+7. Xcen - The x-coordinate (floating point) of the central pixel about which the photometric measurement will be made. Ultimately, there should be an additional flag parameter indicating whether this is in sensor or sky coordinates.
+8. Ycen - The y-coordinate (floating point) of the central pixel about which the photometric measurement will be made. Ultimately, there should be an additional flag parameter indicating whether this is in sensor or sky coordinates.
+9. R1 - This is the innermost radius of the aperture used for photometry.  This encircles the area to be integrated as **signal**.
+10. R2 - This is the radius at which the background annulus begins. It should be => R1. **A error should be trapped if the condition R2=>R1 is not met.**
+11. R3 - This is the radius at which the background annulus ends. It should be => R2. **A error should be trapped if the condition R3=>R2 is not met.**
 
 Observations File List?
