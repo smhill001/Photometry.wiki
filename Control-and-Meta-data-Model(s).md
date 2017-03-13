@@ -1,4 +1,4 @@
-#Plotting Configuration
+##Plotting Configuration
 
 This is a text file that is read and instantiated by the class spec_plot_params.
 
@@ -14,6 +14,19 @@ This is a text file that is read and instantiated by the class spec_plot_params.
 10. ObsType - This is the type of observation. It basically determines whether a line plot is made or a scatter plot without a connecting line. For "broadband", the plot is a scatter plot. For "spectrum", the plot is a line plot.
 11. Model - This is currently effectively a placeholder. It would provide a pointer to a model file to which the observational data could be compared by overplotting.
 
-Observations List File?
+##Measurement Configuration
+
+1. StarIdentifier - Intention was to be the identifier for the object to be measured. As hacked, it provides the project *data path* under which the data files lie. Thus, it fills an analagous role to TType in the plotting config file.
+2. Target - 
+3. DateUT
+4. Optics
+5. Camera
+6. FileList
+7. Xcen
+8. Ycen
+9. R1
+10. R2
+11. R3
+
 
 Observations File List?
