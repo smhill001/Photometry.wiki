@@ -1,3 +1,7 @@
+##General Information
+
+Currently the control and meta-data are spread across three text files, a class (filters), and FITS header information. There is substantial "cross-contamination" of intention and name space that needs to be resolved. Also, there needs to be a more clear file naming convention since it would be best to construct file names and paths as automatically as possible.
+
 ##Plotting Configuration
 
 This is a text file that is read and instantiated by the class spec_plot_params.
@@ -30,4 +34,8 @@ This is a text file that is read and instantiated by the class spec_plot_params.
 
 ##Observations File List
 
-This is a straight list of FITS files all residing within the target data directory. Metadata regarding filter band is taken from the FITS header. Similarly, aperture data could be taken from the header, but better data integrity will be realized if an optics keyword is used to point to a controlled aperture look-up table.
+This is a straight list of FITS files all residing within the target data directory. Metadata regarding filter band is taken from the FITS header. Similarly, aperture data could be taken from the header, but better data integrity will be realized if an optics keyword is used to point to a controlled aperture look-up table. However, the current default will be to use the optics keyword in the measurement configuration file.
+
+##Filter Response Class
+
+This is a class encapsulating filter performance indexed by a filter string read from FITS headers. Currently the performance data is somewhat *ad hoc* - in fact inconsistent between filters.  There is plenty of room to extend the contents of this class, but that is dependent on completing work in a ***new project on system response***. 
