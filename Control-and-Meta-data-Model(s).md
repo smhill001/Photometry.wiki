@@ -38,7 +38,7 @@ This file should be named according to the plot name, but currently does not hav
 
 This is a straight list of FITS files all residing within the target data directory. Metadata regarding filter band is taken from the FITS header. Similarly, aperture data could be taken from the header, but better data integrity will be realized if an optics keyword is used to point to a controlled aperture look-up table. However, the current default will be to use the optics keyword in the measurement configuration file. 
 
-Because of the potential proliferation of Observations lists, these files are kept in the data directories and are ***not configuration mananaged***. This may be revisited in the future.
+This file is co-located with the source code for the Photometry project and as such is also configuration managed in Git. However, because of the potential proliferation of Observations lists, these files may be kept in the data directories and  not configuration mananaged in the future.
 
 ## Filter Response Class
 
