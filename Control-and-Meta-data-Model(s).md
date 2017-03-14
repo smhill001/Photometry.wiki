@@ -2,11 +2,9 @@
 
 Currently the control and meta-data are spread across three text files, a class (filters), and FITS header information. There is substantial "cross-contamination" of intention and name space that needs to be resolved. Also, there needs to be a more clear file naming convention since it would be best to construct file names and paths as automatically as possible.
 
-##Plotting Configuration
+## Plotting Configuration
 
-The purpose of this configuration file is to provide all metadata needed to create a given plot. This metadata is adjusted according to the intent of the plot and depending on the astronomical targets. This is a text file that is read and instantiated by the class spec_plot_params.
-
-*This file should contain the plot name as the primary key for the plotting parameters* ***and*** *as a pointer to the associated measurements file. Path information should be incorporated solely into the measurements file, along with a pointer to the data list file.*
+The purpose of this configuration file is to provide all metadata needed to create a given plot. This metadata is adjusted according to the intent of the plot and depending on the astronomical targets. This is a text file that is read and instantiated by the class spec_plot_params. This file is co-located with the source code for the Photometry project and as such is also configuration managed in Git.
 
 1. Plot - This is the primary key for a given plot. It appears as the title of the plot and should encapsulate the intention of the plot.
 2. X0 - This is the beginning x-axis value for the plot
@@ -19,13 +17,14 @@ The purpose of this configuration file is to provide all metadata needed to crea
 9. ObsType - This is the type of observation. It basically determines whether a line plot is made or a scatter plot without a connecting line. For "broadband", the plot is a scatter plot. For "spectrum", the plot is a line plot.
 10. MeasList - This field provides the file name for the measurements to be included in the plot. There may be many measurements of the same object, potentially with different instruments. Or, there may be plots of many objects  for the sake of comparison.
 
-##Measurement Configuration
+## Measurement Configuration
 
-*This file should be named according to the plot name. It should contain the path information to the data files, e.g., observation data object type, observation data object ID, observation data date.* It should also include a designation for the measurement target object within the observation field. If the observation field primary target is the same as the measurement target, then the observation data object ID will match the designation*
+This file should be named according to the plot name, but currently does not have to be. This file is co-located with the source code for the Photometry project and as such is also configuration managed in Git.
 
-1. StarIdentifier - Intention was to be the identifier for the object to be measured. As hacked, it provides the project **data path** under which the data files lie. Thus, it fills an analagous role to TType in the plotting config file.
-2. Target - This is the identifier for the actual measurement within the data file.  It was necessary to provide this level of direction first for double stars imaged simultaneously in an image, but is fully extensible to multiple (unrelated) stars in an observed field. Naming this field "Target" is a name space conflict with it's usage in the plotting configuration file.
-3. DateUT - This is the observation date. Since many observations are confined to a single night, this is used for part of the **data path**. However, for data that span multiple nights, especially when deep exposures are used some alternative should be found.  That said, multiple plots for a single object, but different nights is also a use case.
+1. MeasTarget - This is a string representing the measurement target, e.g., the specific data to be plotted.
+2. DataType - This is a string providing the object type for the observational data's primary observation target. This could either be the same as the MeasTarget type, or could be something different if the MeasTarget was not the primary goal of the observation.
+2. DataTarget- This is a string providing the primary observation target. This could either be the same as the MeasTarget, or could be something different if the MeasTarget was not the primary goal of the observation.
+3. DateUT - This is the observation date. 
 4. Optics - This is a string pointer into optical properties of the system, but is not yet (as of 3/13/2017) implemented. The minimum to be included is the aperture area and a measure of focal length.
 5. Camera - This is a string pointer into camera properties. It is currently unused.
 6. FileList - This is the name of the local file containing the list of FITS image files to be measured.
