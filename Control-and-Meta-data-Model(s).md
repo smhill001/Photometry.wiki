@@ -6,6 +6,8 @@ Currently the control and meta-data are spread across three text files, a class 
 
 The purpose of this configuration file is to provide all metadata needed to create a given plot. This metadata is adjusted according to the intent of the plot and depending on the astronomical targets. This is a text file that is read and instantiated by the class spec_plot_params.
 
+*This file should contain the plot name as the primary key for the plotting parameters **and** as a pointer to the associated measurements file. Path information should be incorporated solely into the measurements file, along with a pointer to the data list file.*
+
 1. Target - This is intended as an identification string for the specific object of interest. However, I've clearly hacked that purpose to also include being the "target" plot output that might be a composite of different objects etc. Naming this field "Target" is a name space conflict with it's usage in the measurement configuration file.
 2. TType - This is the target type. Again, ideally, this is the type of object, e.g., "Stars" for a target of "Vega". However, the hacked version is that this simply provides the object type directory for the **data path** and can be cross wired. For example, the data pertaining to the star S-Ori reside in the M42 directory under the object type directory "Nebulae - Diffuse".
 3. X0 - This is the beginning x-axis value for the plot
