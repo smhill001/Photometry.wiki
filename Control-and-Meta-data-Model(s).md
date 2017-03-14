@@ -8,17 +8,16 @@ The purpose of this configuration file is to provide all metadata needed to crea
 
 *This file should contain the plot name as the primary key for the plotting parameters* ***and*** *as a pointer to the associated measurements file. Path information should be incorporated solely into the measurements file, along with a pointer to the data list file.*
 
-1. Target - This is intended as an identification string for the specific object of interest. However, I've clearly hacked that purpose to also include being the "target" plot output that might be a composite of different objects etc. Naming this field "Target" is a name space conflict with it's usage in the measurement configuration file.
-2. TType - This is the target type. Again, ideally, this is the type of object, e.g., "Stars" for a target of "Vega". However, the hacked version is that this simply provides the object type directory for the **data path** and can be cross wired. For example, the data pertaining to the star S-Ori reside in the M42 directory under the object type directory "Nebulae - Diffuse".
-3. X0 - This is the beginning x-axis value for the plot
-4. X1 - This is the ending x-axis value for the plot
-5. NX - This is the number of ticks along the x-axis
-6. Y0 - This is the beginning y-axis value for the plot
-7. Y1 - This is the ending y-axis value for the plot
-8. NY - This is the number of ticks along the x-axis
-9. Ytype - This is the y-axis type, either 'log' or 'lin'
-10. ObsType - This is the type of observation. It basically determines whether a line plot is made or a scatter plot without a connecting line. For "broadband", the plot is a scatter plot. For "spectrum", the plot is a line plot.
-11. Model - This is currently effectively a placeholder. It would provide a pointer to a model file to which the observational data could be compared by overplotting.
+1. Plot - This is the primary key for a given plot. It appears as the title of the plot and should encapsulate the intention of the plot.
+2. X0 - This is the beginning x-axis value for the plot
+3. X1 - This is the ending x-axis value for the plot
+4. NX - This is the number of ticks along the x-axis
+5. Y0 - This is the beginning y-axis value for the plot
+6. Y1 - This is the ending y-axis value for the plot
+7. NY - This is the number of ticks along the x-axis
+8. Ytype - This is the y-axis type, either 'log' or 'lin'
+9. ObsType - This is the type of observation. It basically determines whether a line plot is made or a scatter plot without a connecting line. For "broadband", the plot is a scatter plot. For "spectrum", the plot is a line plot.
+10. MeasList - This field provides the file name for the measurements to be included in the plot. There may be many measurements of the same object, potentially with different instruments. Or, there may be plots of many objects  for the sake of comparison.
 
 ##Measurement Configuration
 
