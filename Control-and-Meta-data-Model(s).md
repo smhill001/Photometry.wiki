@@ -34,10 +34,12 @@ This file should be named according to the plot name, but currently does not hav
 10. R2 - This is the radius at which the background annulus begins. It should be => R1. **A error should be trapped if the condition R2=>R1 is not met.**
 11. R3 - This is the radius at which the background annulus ends. It should be => R2. **A error should be trapped if the condition R3=>R2 is not met.**
 
-##Observations File List
+## Observations File List
 
-This is a straight list of FITS files all residing within the target data directory. Metadata regarding filter band is taken from the FITS header. Similarly, aperture data could be taken from the header, but better data integrity will be realized if an optics keyword is used to point to a controlled aperture look-up table. However, the current default will be to use the optics keyword in the measurement configuration file.
+This is a straight list of FITS files all residing within the target data directory. Metadata regarding filter band is taken from the FITS header. Similarly, aperture data could be taken from the header, but better data integrity will be realized if an optics keyword is used to point to a controlled aperture look-up table. However, the current default will be to use the optics keyword in the measurement configuration file. 
 
-##Filter Response Class
+Because of the potential proliferation of Observations lists, these files are kept in the data directories and are ***not configuration mananaged***. This may be revisited in the future.
+
+## Filter Response Class
 
 This is a class encapsulating filter performance indexed by a filter string read from FITS headers. Currently the performance data is somewhat *ad hoc* - in fact inconsistent between filters.  There is plenty of room to extend the contents of this class, but that is dependent on completing work in a **new project on system response**. 
