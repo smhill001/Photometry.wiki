@@ -1,4 +1,4 @@
-##General Information
+## General Information
 
 Currently the control and meta-data are spread across three text files, a class (filters), and FITS header information. There is substantial "cross-contamination" of intention and name space that needs to be resolved. Also, there needs to be a more clear file naming convention since it would be best to construct file names and paths as automatically as possible.
 
