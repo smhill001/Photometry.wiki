@@ -22,6 +22,8 @@ The purpose of this configuration file is to provide all metadata needed to crea
 
 ##Measurement Configuration
 
+*This file should be named according to the plot name. It should contain the path information to the data files, e.g., observation data object type, observation data object ID, observation data date.* It should also include a designation for the measurement target object within the observation field. If the observation field primary target is the same as the measurement target, then the observation data object ID will match the designation*
+
 1. StarIdentifier - Intention was to be the identifier for the object to be measured. As hacked, it provides the project **data path** under which the data files lie. Thus, it fills an analagous role to TType in the plotting config file.
 2. Target - This is the identifier for the actual measurement within the data file.  It was necessary to provide this level of direction first for double stars imaged simultaneously in an image, but is fully extensible to multiple (unrelated) stars in an observed field. Naming this field "Target" is a name space conflict with it's usage in the plotting configuration file.
 3. DateUT - This is the observation date. Since many observations are confined to a single night, this is used for part of the **data path**. However, for data that span multiple nights, especially when deep exposures are used some alternative should be found.  That said, multiple plots for a single object, but different nights is also a use case.
