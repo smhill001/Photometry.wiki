@@ -2,6 +2,17 @@
 
 Currently the control and meta-data are spread across three text files, a class (filters), and FITS header information. There is substantial "cross-contamination" of intention and name space that needs to be resolved. Also, there needs to be a more clear file naming convention since it would be best to construct file names and paths as automatically as possible.
 
+Suggested meta-data tags for instruments would include focal length (default if adjustable):
+- SCT200
+- TKE130
+- WOZS66
+- PNTX54
+
+Suggested meta-data tags for cameras:
+- ST2000
+- ASI120
+- ToUcam
+
 ## Plotting Configuration
 
 The purpose of this configuration file is to provide all metadata needed to create a given plot. This metadata is adjusted according to the intent of the plot and depending on the astronomical targets. This is a text file that is read and instantiated by the class spec_plot_params. This file is co-located with the source code for the Photometry project and as such is also configuration managed in Git.
